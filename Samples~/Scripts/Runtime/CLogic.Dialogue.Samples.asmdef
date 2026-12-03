@@ -1,0 +1,16 @@
+{
+    "name": "CLogic.Dialogue.Samples",
+    "rootNamespace": "CLogic.Dialogue.Samples",
+    "references": [
+        "GUID:1a5ce730afcd98d4d91f6a091725bb81"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
