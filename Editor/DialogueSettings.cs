@@ -77,7 +77,7 @@ namespace CLogic.Dialogue.Editor
 
             InspectorElement inspectorElement = new(serializedObject);
 
-            inspectorElement.Q<ObjectField>("unity-input-m_Script").parent.RemoveFromHierarchy(); // Remove the auto-generated script field
+            inspectorElement.Q<ObjectField>("unity-input-m_Script")?.parent.RemoveFromHierarchy(); // Remove the auto-generated script field
 
             inspectorElement.RegisterCallback<ChangeEvent<bool>>(_ => DialogueSettings.instance.UpdateDefines());
 
