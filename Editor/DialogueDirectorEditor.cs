@@ -34,22 +34,22 @@ namespace CLogic.Dialogue.Editor
 
             processorDropdown.AddToClassList(DropdownField.alignedFieldUssClassName);
 
-            playOnStartField.RegisterCallback<ChangeEvent<bool>, PropertyField>( (callback, graphField) => graphField.style.display = callback.newValue ? DisplayStyle.Flex : DisplayStyle.None, dialogueGraphField);
+            playOnStartField.RegisterCallback<ChangeEvent<bool>, PropertyField>((callback, graphField) => graphField.style.display = callback.newValue ? DisplayStyle.Flex : DisplayStyle.None, dialogueGraphField);
             processorDropdown.RegisterCallback<ChangeEvent<string>, Dictionary<string, string>>((callback, typeMap) =>
             {
                 if (callback.newValue == DROPDOWN_DEFAULT_VALUE)
                     return;
-                
+
                 foreach (var target in targets)
                 {
                     var targetComponent = target as Component;
-                    
+
                     var componentType = Type.GetType(typeMap[callback.newValue]);
-                    
+
                     if (targetComponent.GetComponent(componentType) == null) // Disallow adding the component if it's already present
                         targetComponent.gameObject.AddComponent(componentType);
                 }
-                
+
                 processorDropdown.SetValueWithoutNotify(DROPDOWN_DEFAULT_VALUE);
             }, processorTypeMap);
 
@@ -63,6 +63,9 @@ namespace CLogic.Dialogue.Editor
         {
             GameObject directorObject = new("DialogueDirector", typeof(DialogueDirector));
 
+            if (Selection.activeGameObject != null)
+                directorObject.transform.SetParent(Selection.activeGameObject.transform);
+
             Selection.activeGameObject = directorObject;
         }
 
@@ -70,6 +73,9 @@ namespace CLogic.Dialogue.Editor
         private static void CreateTypeWriterObject()
         {
             GameObject typeWriterObject = new("TypeWriterText", typeof(TypeWriter));
+
+            if (Selection.activeGameObject != null)
+                typeWriterObject.transform.SetParent(Selection.activeGameObject.transform, false);
 
             Selection.activeGameObject = typeWriterObject;
         }
