@@ -79,6 +79,7 @@ namespace CLogic.Dialogue.Editor
                     continue;
 
                 DialogueNodeData blockNodeData = dialogueNode.ProcessNode(graph, portMap);
+                blockNodeData.nodeHash = block.ID;
                 nodeData.childBlocks.Add(blockNodeData);
             }
         }
