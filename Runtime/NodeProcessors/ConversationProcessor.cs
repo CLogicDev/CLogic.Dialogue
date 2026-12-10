@@ -1,8 +1,8 @@
 ﻿using TMPro;
 using System;
 using UnityEngine;
-using CLogic.Dialogue.Provisioner;
 using CLogic.Dialogue.Extras;
+using CLogic.Dialogue.Provisioner;
 
 namespace CLogic.Dialogue
 {
@@ -10,9 +10,10 @@ namespace CLogic.Dialogue
     public class ConversationNodeData : DialogueNodeData
     {
         public const string IN_TEXT = "Text";
+        public const string IN_CHARACTER_NAME = "Character";
 
         [Provision(IN_TEXT)] public string text;
-        public string characterName;
+        [Provision(IN_CHARACTER_NAME)] public string characterName;
         public float textSpeed;
         public bool skippable;
     }

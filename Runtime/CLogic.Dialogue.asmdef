@@ -26,6 +26,11 @@
             "name": "com.cysharp.unitask",
             "expression": "",
             "define": "CLOGIC_UNITASK"
+        },
+        {
+            "name": "com.unity.localization",
+            "expression": "",
+            "define": "HAS_LOCALIZATION"
         }
     ],
     "noEngineReferences": false

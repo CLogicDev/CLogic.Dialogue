@@ -19,6 +19,11 @@
             "name": "dev.clogic.conditional",
             "expression": "",
             "define": "CLOGIC_CONDITIONAL"
+        },
+        {
+            "name": "com.unity.localization",
+            "expression": "",
+            "define": "HAS_LOCALIZATION"
         }
     ],
     "noEngineReferences": false
