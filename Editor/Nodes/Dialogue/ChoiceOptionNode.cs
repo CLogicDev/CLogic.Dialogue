@@ -8,7 +8,6 @@ namespace CLogic.Dialogue.Editor
     [Serializable, UseWithContext(typeof(ChoiceNode)), Node("", "", "Choice Option")]
     public class ChoiceOptionNode : DialogueBlockNode<ChoiceOptionData>
     {
-        private const string IN_TEXT = "Text";
         private const string OUT_EXECUTION = "Out";
 
 #if CLOGIC_CONDITIONAL
@@ -21,7 +20,7 @@ namespace CLogic.Dialogue.Editor
 
         protected override void OnDefinePorts(IPortDefinitionContext context)
         {
-            context.AddInputPort<string>(IN_TEXT).WithTooltip("The text displayed for this choice option").Build();
+            context.AddInputPort<string>(ChoiceOptionData.IN_TEXT).WithTooltip("The text displayed for this choice option").Build();
             context.AddOutputPort<IDialogueGraphNode>(OUT_EXECUTION).WithConnectorUI(PortConnectorUI.Arrowhead).WithDisplayName(string.Empty).Build();
 
             base.OnDefinePorts(context);
@@ -37,7 +36,7 @@ namespace CLogic.Dialogue.Editor
 
             IDialogueGraphNode.CreateExecutionNodeLink(optionData, portMap, this);
 
-            optionData.choiceText = GetPortValue<string>(GetInputPortByName(IN_TEXT));
+            optionData.choiceText = GetPortValue<string>(GetInputPortByName(ChoiceOptionData.IN_TEXT));
 
 #if CLOGIC_CONDITIONAL
             optionData.conditional = GetPortValue<Conditional.ConditionalEvaluator>(GetInputPortByName(IN_CONDITIONAL));

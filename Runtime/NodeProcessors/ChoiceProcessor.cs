@@ -3,6 +3,7 @@ using System;
 using UnityEngine;
 using CLogic.Utils;
 using UnityEngine.UI;
+using CLogic.Dialogue.Provisioner;
 
 namespace CLogic.Dialogue
 {
@@ -17,6 +18,9 @@ namespace CLogic.Dialogue
     [Serializable]
     public class ChoiceOptionData : BlockNodeData
     {
+        public const string IN_TEXT = "Text";
+
+        [Provision(IN_TEXT)]
         public string choiceText;
 
 #if CLOGIC_CONDITIONAL

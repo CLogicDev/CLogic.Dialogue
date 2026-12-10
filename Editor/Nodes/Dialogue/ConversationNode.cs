@@ -9,7 +9,6 @@ namespace CLogic.Dialogue.Editor
     [Serializable, Node("Basic", "Packages/dev.clogic.dialogue/EditorResources/Textures/Icons/ConversationNode.svg", "Conversation")]
     public class ConversationNode : DialogueNode<ConversationNodeData>
     {
-        public const string IN_CHARACTER_NAME = "Character";
         public const string IN_SKIPPABLE = "Skippable";
         public const string IN_TEXT_SPEED = "Text Speed";
 
@@ -24,7 +23,6 @@ namespace CLogic.Dialogue.Editor
         protected override void OnDefineOptions(IOptionDefinitionContext context)
         {
             base.OnDefineOptions(context);
-
             context.AddOption<int>(OP_TEXT_AREA_LINES).WithDefaultValue(3).WithDisplayName("Text Area Width").ShowInInspectorOnly().Build();
         }
 
@@ -39,7 +37,7 @@ namespace CLogic.Dialogue.Editor
             GetNodeOptionByName(OP_TEXT_AREA_LINES).TryGetValue(out int textAreaLines);
 
             context.AddInputPort<string>(ConversationNodeData.IN_TEXT).AsTextArea(textAreaLines).WithTooltip(TextTooltip).Build();
-            context.AddInputPort<string>(IN_CHARACTER_NAME).WithTooltip(CharacterNameTooltip).Build();
+            context.AddInputPort<string>(ConversationNodeData.IN_CHARACTER_NAME).WithTooltip(CharacterNameTooltip).Build();
             context.AddInputPort<float>(IN_TEXT_SPEED).WithTooltip(TextSpeedTooltip).Build();
             context.AddInputPort<bool>(IN_SKIPPABLE).WithDefaultValue(true).WithTooltip(SkippableTooltip).Build();
         }
@@ -51,7 +49,7 @@ namespace CLogic.Dialogue.Editor
             CreateNodeLink(node, portMap);
 
             node.text = GetPortValue<string>(GetInputPortByName(ConversationNodeData.IN_TEXT));
-            node.characterName = GetPortValue<string>(GetInputPortByName(IN_CHARACTER_NAME));
+            node.characterName = GetPortValue<string>(GetInputPortByName(ConversationNodeData.IN_CHARACTER_NAME));
             node.textSpeed = GetPortValue<float>(GetInputPortByName(IN_TEXT_SPEED));
             node.skippable = GetPortValue<bool>(GetInputPortByName(IN_SKIPPABLE));
 
@@ -60,5 +58,5 @@ namespace CLogic.Dialogue.Editor
     }
 
     public class ConversationNodeView : DialogueNodeView<ConversationNode> { }
-#endif
 }
+#endif
